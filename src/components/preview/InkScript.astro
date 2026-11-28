@@ -1,0 +1,146 @@
+---
+// The ink letter reveals + visual entrances + scroll-velocity settling,
+// verbatim behavior from index.astro, parameterized on the page root
+// selector and the sessionStorage key (each preview gets its own
+// first-visit flag).
+interface Props { rootSel: string; storageKey: string }
+const { rootSel, storageKey } = Astro.props;
+---
+
+<script define:vars={{ rootSel, storageKey }}>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root = document.documentElement;
+    root.classList.add('ink-js');
+    var main = document.querySelector(rootSel);
+    var KEY = storageKey;
+    var firstVisit = true;
+    try {
+      firstVisit = !sessionStorage.getItem(KEY);
+      sessionStorage.setItem(KEY, '1');
+    } catch (e) { firstVisit = true; }
+
+    function jitter(i, amp) {
+      var x = ((i + 1) * 9301 + 49297) % 233280;
+      return (x / 233280 - 0.5) * 2 * amp;
+    }
+    var idx = 0;
+    function splitNode(node) {
+      if (node.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (piece) {
+          if (!piece) return;
+          if (/^\s+$/.test(piece)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span');
+          w.className = 'iw';
+          for (var i = 0; i < piece.length; i++) {
+            var c = document.createElement('span');
+            c.className = 'il';
+            c.textContent = piece[i];
+            w.appendChild(c);
+            idx++;
+          }
+          frag.appendChild(w);
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        Array.prototype.slice.call(node.childNodes).forEach(splitNode);
+      }
+    }
+    var inkEls = Array.prototype.slice.call(document.querySelectorAll('[data-ink]'));
+    function prepare(el) {
+      if (el.dataset.inkPrepared) return;
+      el.dataset.inkPrepared = '1';
+      var hero = el.hasAttribute('data-hero');
+      var len = el.textContent.replace(/\s+/g, '').length;
+      idx = 0;
+      Array.prototype.slice.call(el.childNodes).forEach(splitNode);
+      var n = idx;
+      var spread = hero ? 500 : Math.min(1200, 400 + len * 2.5);
+      var amp = hero ? 30 : spread / 10;
+      var letters = el.querySelectorAll('.il');
+      for (var i = 0; i < letters.length; i++) {
+        var f = n > 1 ? i / (n - 1) : 0;
+        letters[i].style.setProperty('--d', Math.max(0, Math.round(f * spread + jitter(i, amp))) + 'ms');
+        letters[i].style.setProperty('--ds', Math.max(0, Math.round(f * 250 + jitter(i, 25))) + 'ms');
+      }
+    }
+    function ink(el) { prepare(el); el.classList.remove('off', 'set'); el.classList.add('on'); }
+    function settle(el) { prepare(el); el.classList.remove('off', 'on'); el.classList.add('set'); }
+    function smear(el) { el.classList.remove('on', 'set'); el.classList.add('off'); }
+    function shown(el) { return el.classList.contains('on') || el.classList.contains('set'); }
+
+    var samples = [{ t: performance.now(), y: window.scrollY }], vel = 0;
+    function fast() { return vel > 2 * window.innerHeight; }
+    function atEnd() { return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8; }
+
+    var visible = [];
+    var pending = inkEls.filter(function (el) { return el.hasAttribute('data-hero'); });
+    var heroSettles = !firstVisit;
+    function has(list, el) { return list.indexOf(el) !== -1; }
+    function drop(list, el) { var k = list.indexOf(el); if (k !== -1) list.splice(k, 1); }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var el = e.target;
+        if (e.isIntersecting) {
+          prepare(el);
+          if (!has(visible, el)) visible.push(el);
+          if (has(pending, el)) {
+            if (heroSettles) { drop(pending, el); settle(el); }
+            return;
+          }
+          if (fast()) settle(el); else ink(el);
+        } else {
+          drop(visible, el);
+          drop(pending, el);
+          if (shown(el) && !(atEnd() && el.getBoundingClientRect().top < window.innerHeight)) smear(el);
+        }
+      });
+    }, { rootMargin: '-10% 0px -25% 0px', threshold: 0 });
+    inkEls.forEach(function (el) { io.observe(el); });
+
+    if (firstVisit) {
+      setTimeout(function () {
+        pending.slice().forEach(function (el) {
+          drop(pending, el);
+          if (has(visible, el)) ink(el);
+        });
+      }, 250);
+    }
+
+    var visEls = Array.prototype.slice.call(document.querySelectorAll('[data-vis]'));
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        vio.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+    visEls.forEach(function (el) { vio.observe(el); });
+
+    function onScroll() {
+      var y = window.scrollY, t = performance.now();
+      while (samples.length > 1 && t - samples[1].t >= 150) samples.shift();
+      var base = samples[0];
+      vel = Math.abs(y - base.y) / Math.min(250, Math.max(150, t - base.t)) * 1000;
+      samples.push({ t: t, y: y });
+      if (fast()) {
+        inkEls.forEach(function (el) {
+          if (has(pending, el)) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) settle(el);
+        });
+      }
+      if (atEnd()) {
+        inkEls.forEach(function (el) {
+          if (shown(el)) return;
+          if (el.getBoundingClientRect().top < window.innerHeight) ink(el);
+        });
+      }
+      main.classList.toggle('past-first', y > window.innerHeight * 0.6);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  })();
+</script>

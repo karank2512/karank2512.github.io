@@ -1,0 +1,145 @@
+---
+// The local player, verbatim from index.astro. Nothing loads a file until
+// a play gesture. Works against the shared DOM contract: #player (the Off
+// the clock box with .track tiles and #player-audio) and #bar (the
+// transport in the top bar).
+---
+
+<script is:inline>
+  (function () {
+    var box = document.getElementById('player');
+    var bar = document.getElementById('bar');
+    if (!box || !bar) return;
+    var audio = document.getElementById('player-audio');
+    var base = box.getAttribute('data-base');
+    var status = document.getElementById('player-status');
+    var bstatus = document.getElementById('bar-status');
+    var play = document.getElementById('bar-play');
+    var prev = document.getElementById('bar-prev');
+    var next = document.getElementById('bar-next');
+    var range = document.getElementById('player-range');
+    var cur = document.getElementById('player-cur');
+    var dur = document.getElementById('player-dur');
+    var tracks = Array.prototype.slice.call(box.querySelectorAll('.track'));
+    var list = document.getElementById('player-tracks');
+    var DEF = Math.min(tracks.length - 1, Math.max(0, parseInt(list && list.getAttribute('data-default') || '0', 10) || 0));
+    var sel = -1, loaded = -1, seeking = false, want = false;
+
+    function fmt(s) { if (!isFinite(s) || s < 0) return '--:--'; s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function name(i) { return tracks[i].querySelector('.tile-a').textContent + ' - ' + tracks[i].querySelector('.tile-t').textContent; }
+    function state(kind, text) {
+      box.setAttribute('data-state', kind); bar.setAttribute('data-state', kind);
+      status.textContent = text; bstatus.textContent = text;
+    }
+    function playing(on) {
+      play.textContent = on ? 'Pause' : 'Play';
+      play.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function resetTime() {
+      range.disabled = true; range.value = 0; range.setAttribute('aria-valuetext', 'No track loaded');
+      cur.textContent = '0:00'; dur.textContent = '--:--';
+    }
+    function select(i) {
+      sel = i;
+      tracks.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      prev.disabled = i <= 0;
+      next.disabled = i >= tracks.length - 1;
+    }
+    function unload() {
+      if (loaded === -1) return;
+      loaded = -1;
+      audio.removeAttribute('src');
+      resetTime();
+    }
+    function start(i, fromTop) {
+      select(i);
+      if (loaded !== i) {
+        unload();
+        loaded = i;
+        audio.src = base + tracks[i].getAttribute('data-track') + '.mp3';
+      } else if (fromTop) {
+        try { audio.currentTime = 0; } catch (e) {}
+      }
+      want = true;
+      state('loading', 'Loading: ' + name(i));
+      var p = audio.play();
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { state('error', 'The browser blocked playback. Press play again.'); playing(false); return; }
+        fail();
+      });
+    }
+    function fail() {
+      var i = loaded !== -1 ? loaded : sel;
+      want = false;
+      unload();
+      playing(false);
+      state('error', 'Could not load ' + (i !== -1 ? name(i) : 'the track') + '. Try again, or choose another track.');
+    }
+    function isPlaying() { return want; }
+
+    audio.addEventListener('loadedmetadata', function () {
+      range.disabled = false;
+      dur.textContent = fmt(audio.duration);
+    });
+    audio.addEventListener('durationchange', function () { dur.textContent = fmt(audio.duration); });
+    audio.addEventListener('timeupdate', function () {
+      if (seeking || !isFinite(audio.duration) || audio.duration <= 0) return;
+      range.value = Math.round(audio.currentTime / audio.duration * 1000);
+      cur.textContent = fmt(audio.currentTime);
+      range.setAttribute('aria-valuetext', fmt(audio.currentTime) + ' of ' + fmt(audio.duration));
+    });
+    audio.addEventListener('playing', function () { state('playing', 'Playing: ' + name(loaded)); playing(true); });
+    audio.addEventListener('waiting', function () { if (loaded !== -1) state('loading', 'Buffering: ' + name(loaded)); });
+    audio.addEventListener('pause', function () {
+      if (audio.ended || loaded === -1 || want) return;
+      state('paused', 'Paused: ' + name(loaded));
+      playing(false);
+    });
+    audio.addEventListener('ended', function () {
+      want = false;
+      playing(false);
+      var done = loaded;
+      if (done < tracks.length - 1) {
+        unload();
+        select(done + 1);
+        state('ended', 'Finished: ' + name(done) + '. Next: ' + name(done + 1) + '. Press play.');
+        return;
+      }
+      state('ended', 'Finished: ' + name(done) + '. End of the list.');
+    });
+    audio.addEventListener('error', fail);
+
+    play.addEventListener('click', function () {
+      if (isPlaying()) { want = false; audio.pause(); return; }
+      start(sel === -1 ? DEF : sel);
+    });
+    function step(d) {
+      var i = Math.min(tracks.length - 1, Math.max(0, (sel === -1 ? DEF : sel) + d));
+      if (isPlaying()) { start(i); return; }
+      if (i !== loaded) unload();
+      select(i);
+      playing(false);
+      state(loaded === i ? 'paused' : 'selected', (loaded === i ? 'Paused: ' : 'Selected: ') + name(i) + (loaded === i ? '' : '. Press play.'));
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    tracks.forEach(function (b, i) { b.addEventListener('click', function () { start(i, loaded === i && isPlaying()); }); });
+
+    range.addEventListener('input', function () {
+      if (!isFinite(audio.duration)) return;
+      seeking = true;
+      cur.textContent = fmt(range.value / 1000 * audio.duration);
+    });
+    range.addEventListener('change', function () {
+      seeking = false;
+      if (!isFinite(audio.duration)) return;
+      audio.currentTime = range.value / 1000 * audio.duration;
+    });
+
+    play.disabled = false;
+    prev.disabled = DEF <= 0;
+    next.disabled = DEF >= tracks.length - 1;
+    tracks.forEach(function (b) { b.disabled = false; });
+  })();
+</script>

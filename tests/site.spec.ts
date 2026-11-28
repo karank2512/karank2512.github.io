@@ -65,7 +65,7 @@ test.describe('portfolio: eight song tiles under Listening lately, the outside l
     await expect(page.locator('#about-1')).toContainText('Data Analyst at the Wisconsin Union');
     await expect(page.locator('#life-line')).toContainText('table tennis');
     await expect(page.locator('#photos figure')).toHaveCount(4);
-    for (const id of ['proj-thaw', 'proj-relayiq', 'proj-foreman', 'proj-tell', 'proj-delivery-doctor']) await expect(page.locator(`#${id}`)).toHaveCount(1);
+    for (const id of ['proj-thaw', 'proj-akryth', 'proj-relayiq', 'proj-foreman', 'proj-tell', 'proj-delivery-doctor', 'proj-evidelle', 'proj-build-mode']) await expect(page.locator(`#${id}`)).toHaveCount(1);
     await expect(page.locator('#proj-thaw .proj-l a').nth(0)).toHaveAttribute('href', 'https://github.com/thaw-ai/thaw');
     await expect(page.locator('#proj-thaw .proj-l a').nth(1)).toHaveAttribute('href', 'https://github.com/thaw-ai/thaw/blob/main/site/receipts/2026-04-20_h100_fork_pool_rl.json');
     await expect(page.locator('#proj-relayiq .proj-l a').nth(1)).toHaveAttribute('href', 'https://github.com/karank2512/RelayIQ/blob/main/docs/benchmarks/results.md');
@@ -81,7 +81,7 @@ test.describe('portfolio: eight song tiles under Listening lately, the outside l
     await expect(led.locator('a')).toHaveCount(0);
     await expect(page.locator('#grp-in-progress .row')).toHaveCount(1);
     const names = await page.locator('#all-work .row-n').allTextContents();
-    expect(names).toEqual(['thaw', 'RelayIQ', 'Foreman', 'Tell', 'Delivery Doctor', 'Refund fault injection', 'GTM eval harness', 'Postmaster', 'sports-data-mcp', 'imessage-mcp', 'Ledgewood', 'Wisconsin Union', 'Eurofins', 'OpenAI x UW-Madison SAIL', 'pitchsmith', 'Ref Ball', 'Illini ScoutBoard', 'TorqueSeal']);
+    expect(names).toEqual(['thaw', 'RelayIQ', 'Foreman', 'Tell', 'Delivery Doctor', 'Refund fault injection', 'GTM eval harness', 'Postmaster', 'sports-data-mcp', 'imessage-mcp', 'Evidelle', 'AgentWeb search_posts', 'Build Mode for Claude', 'Akryth', 'Ledgewood', 'Wisconsin Union', 'Eurofins', 'OpenAI x UW-Madison SAIL', 'pitchsmith', 'Ref Ball', 'Illini ScoutBoard', 'TorqueSeal', 'Reconciliation workbench', 'Mortgage prospect workbench', 'Nitor']);
     expect(new Set(names).size).toBe(names.length);
     await expect(page.locator('.foot-mail a')).toHaveAttribute('href', 'mailto:kapur04karan@gmail.com');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
@@ -142,7 +142,7 @@ test.describe('portfolio: eight song tiles under Listening lately, the outside l
     await open18(page);
     const phone = testInfo.project.name === 'mobile-390';
     const stacked = (testInfo.project.use.viewport?.width || 1440) <= 900;
-    const ids = ['thaw', 'relayiq', 'foreman', 'tell', 'delivery-doctor'];
+    const ids = ['thaw', 'akryth', 'relayiq', 'foreman', 'tell', 'delivery-doctor', 'evidelle', 'build-mode'];
     const g = await page.evaluate((list) => list.map((id) => {
       const m = document.querySelector(`#proj-${id} .proj-media`)!.getBoundingClientRect();
       const c = document.querySelector(`#proj-${id} .proj-cap`)!.getBoundingClientRect();
@@ -190,11 +190,15 @@ test.describe('portfolio: eight song tiles under Listening lately, the outside l
     for (const h of hrefs) await expect(page.locator(h!)).toHaveCount(1);
     // All work inventories every project once, categorized, no Above shortcuts.
     await expect(page.locator('#grp-featured')).toHaveCount(0);
-    await expect(page.locator('#all-work .row')).toHaveCount(18);
-    await expect(page.locator('#grp-agent-tooling .row')).toHaveCount(10);
+    await expect(page.locator('#all-work .row')).toHaveCount(25);
+    await expect(page.locator('#grp-agent-tooling .row')).toHaveCount(14);
     await expect(page.locator('#all-work a[href^="#proj-"]')).toHaveCount(0);
     for (const id of ['thaw', 'relayiq', 'foreman', 'tell', 'delivery-doctor']) {
       await expect(page.locator('#grp-agent-tooling #all-' + id)).toHaveCount(1);
+      await expect(page.locator('#proj-' + id)).toHaveCount(1);
+    }
+    for (const id of ['akryth', 'evidelle', 'build-mode']) {
+      await expect(page.locator('#grp-agent-tooling #more-' + id)).toHaveCount(1);
       await expect(page.locator('#proj-' + id)).toHaveCount(1);
     }
     const pos = await page.evaluate(() => {
@@ -503,6 +507,7 @@ test.describe('portfolio: eight song tiles under Listening lately, the outside l
   });
 
   test('each of the eight tiles loads and plays its own file: clock advances, statuses agree, pause holds, previous/next stop at the ends, seek follows (same-origin audio)', async ({ page }) => {
+    test.setTimeout(60000); // eight real audio files, played one by one
     await open18(page);
     expect(await routeServed(page), 'all shipped audio must exist').toBe(true);
     const reqs: string[] = [];
@@ -637,29 +642,33 @@ test.describe('portfolio: eight song tiles under Listening lately, the outside l
     await expect(page.locator('#player-cur')).toHaveText('0:00');
   });
 
-  test('hero entrance: timed ink, 250 ms beat, letters settle by about 1.6 s', async ({ browser }, testInfo) => {
+  test('hero entrance: the name develops out of blur, the line inks, letters settle by about 1.6 s', async ({ browser }, testInfo) => {
     const ctx = await browser.newContext({ viewport: testInfo.project.use.viewport, isMobile: testInfo.project.use.isMobile, hasTouch: testInfo.project.use.hasTouch });
     const page = await ctx.newPage();
     await page.goto(PATH, { waitUntil: 'commit' });
-    await page.waitForSelector('#hero-name .il');
+    await page.waitForSelector('#hero-name .pl');
     const t0 = Date.now();
-    const early = await page.evaluate(() => ({ cls: (document.querySelector('#hero-name') as HTMLElement).className, ms: performance.now() }));
-    if (early.ms < 230) expect(early.cls).not.toContain('on');
+    const early = await page.evaluate(() => ({ ins: document.querySelectorAll('#hero-name .pl.in').length, ms: performance.now() }));
+    if (early.ms < 200) expect(early.ins).toBe(0);
     await page.waitForTimeout(Math.max(0, 600 - (Date.now() - t0)));
     const mid = await minLetterOpacity(page, '#hero-line');
-    const midName = await page.evaluate(() => { const ls = Array.from(document.querySelectorAll('#hero-name .il')).map((l) => parseFloat(getComputedStyle(l).opacity)); return { max: Math.max(...ls), min: Math.min(...ls) }; });
+    const midName = await page.evaluate(() => { const ls = Array.from(document.querySelectorAll('#hero-name .pl')).map((l) => parseFloat(getComputedStyle(l).opacity)); return { max: Math.max(...ls), min: Math.min(...ls) }; });
     expect(midName.max).toBeGreaterThan(0.05);
+    expect(midName.min).toBeLessThan(1);
     expect(mid).toBeLessThan(1);
-    const spec = await page.evaluate(() => { const cs = getComputedStyle(document.querySelector('#hero-name .il') as HTMLElement); return { dur: cs.animationDuration, tf: cs.animationTimingFunction, name: cs.animationName }; });
+    const spec = await page.evaluate(() => { const cs = getComputedStyle(document.querySelector('#hero-line .il') as HTMLElement); return { dur: cs.animationDuration, tf: cs.animationTimingFunction, name: cs.animationName }; });
     expect(spec).toEqual({ dur: '0.9s', tf: 'cubic-bezier(0.2, 0, 0, 1)', name: 'v17ink' });
+    const print = await page.evaluate(() => { const cs = getComputedStyle(document.querySelector('#hero-name .pl') as HTMLElement); return { dur: cs.transitionDuration, tf: cs.transitionTimingFunction, filter: cs.filter }; });
+    expect(print.dur).toContain('0.8s');
+    expect(print.filter).toContain('blur');
     await page.waitForTimeout(Math.max(0, 1900 - (Date.now() - t0)));
-    expect(await minLetterOpacity(page, '#hero-name')).toBeGreaterThan(0.99);
+    expect(await page.evaluate(() => { const ls = Array.from(document.querySelectorAll('#hero-name .pl')).map((l) => parseFloat(getComputedStyle(l).opacity)); return Math.min(...ls); })).toBeGreaterThan(0.99);
     expect(await minLetterOpacity(page, '#hero-line')).toBeGreaterThan(0.99);
     await expect(page.locator('.chrome-nav a').first()).toBeVisible();
     await expect(page.locator('#bar-play')).toBeVisible();
     await page.reload({ waitUntil: 'commit' });
-    await page.waitForSelector('#hero-name .il');
-    expect(await page.locator('#hero-name').getAttribute('class')).toContain('set');
+    await page.waitForSelector('#hero-name .pl');
+    expect(await page.locator('#hero-name .pl:not(.in)').count()).toBe(0);
     await ctx.close();
   });
 
@@ -744,8 +753,8 @@ test.describe('portfolio: eight song tiles under Listening lately, the outside l
     const phone = testInfo.project.name === 'mobile-390';
     const stacked = (testInfo.project.use.viewport?.width || 1440) <= 900;
     const least: Record<string, number> = phone
-      ? { 'proj-thaw': 0.09, 'proj-relayiq': 0.12, 'proj-foreman': 0.25, 'proj-tell': 0.13, 'proj-delivery-doctor': 0.03 }
-      : { 'proj-thaw': 0.23, 'proj-relayiq': 0.25, 'proj-foreman': 0.25, 'proj-tell': 0.25, 'proj-delivery-doctor': 0.15 };
+      ? { 'proj-thaw': 0.09, 'proj-akryth': 0.05, 'proj-relayiq': 0.12, 'proj-foreman': 0.25, 'proj-tell': 0.13, 'proj-delivery-doctor': 0.03, 'proj-evidelle': 0.05, 'proj-build-mode': 0.05 }
+      : { 'proj-thaw': 0.23, 'proj-akryth': 0.15, 'proj-relayiq': 0.25, 'proj-foreman': 0.25, 'proj-tell': 0.25, 'proj-delivery-doctor': 0.15, 'proj-evidelle': 0.15, 'proj-build-mode': 0.15 };
     expect(safe.map((s) => s.id).sort()).toEqual(Object.keys(least).sort());
     for (const s of safe) {
       expect(s.img - s.frame + 1, `${s.id} overflow covers the whole travel`).toBeGreaterThanOrEqual(s.travel);
