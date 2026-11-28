@@ -1,0 +1,317 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const profile = await getEntry('profile', 'main');
+if (!profile) throw new Error('src/content/profile/main.json is missing');
+const name = profile.data.name;
+
+const title = 'did the user get the reply that was proved?';
+const description =
+  'A consumer-boundary fault-injection experiment around FlashProve at 9e2bdd8: a real 4.1 MB fixture proof verifies end to end, yet a naive integration released unproved replies in 11 of 12 adversarial runs. The upstream-faithful pattern held at 0 false accepts.';
+
+const sections = [
+  { href: '/', label: 'Home' },
+  { href: '#measured', label: 'Measured' },
+  { href: '#found', label: 'Found' },
+  { href: '#try-it', label: 'Try it' },
+  { href: '#limits', label: 'Limits' },
+];
+
+const repo = 'https://github.com/karank2512/flashprove-consumer-repro';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  datePublished: '2026-11-28',
+  author: { '@type': 'Person', name, url: String(Astro.site) },
+  isPartOf: { '@type': 'WebSite', url: String(Astro.site) },
+  about: 'inference proof verification, consumer-boundary fault injection',
+  sameAs: [repo],
+};
+---
+
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <meta name="author" content={name} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <Header name={name} sections={sections} />
+  <main id="main">
+    <article>
+      <section class="sec head">
+        <div class="wrap">
+          <p class="lab mono">Research note</p>
+          <span class="stamp mono">2026-11-28</span>
+          <h1 class="d">{title}</h1>
+          <p class="lede">
+            a model provider can now attach a cryptographic proof to a reply. run the verifier, get a <code>YES</code>,
+            and the reply tokens are bound to the committed weights. i wanted to know the boring end of that pipeline:
+            when the proof checks out, does the reply the user actually reads match the reply that was proved?
+          </p>
+          <p class="lede2">
+            the answer turns out to depend on a few lines of application code that the proof system does not ship.
+          </p>
+          <ul class="stats" role="list">
+            <li class="s-red">
+              <span class="n d">11 / 12</span>
+              <span class="c mono">adversarial runs where the naive app released unproved tokens while the artifact still verified</span>
+            </li>
+            <li class="s-blue">
+              <span class="n d">0 / 19</span>
+              <span class="c mono">false accepts under the upstream-faithful pattern; 10 real proof-refused rejections</span>
+            </li>
+            <li class="s-yellow">
+              <span class="n d">1</span>
+              <span class="c mono">residual: a post-check mutation on a shared buffer; closed by a frozen release</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="measured" aria-labelledby="h-measured">
+        <div class="wrap">
+          <h2 class="lab mono" id="h-measured">What i measured</h2>
+          <div class="col">
+            <p>
+              upstream is <a href="https://github.com/anthropics/FlashProve">FlashProve</a> pinned at
+              <code>9e2bdd8</code>. it ships a cpu verifier (<code>cp_verify</code>) and an integration checker
+              (<code>check_proof.py</code>) that binds a proof to request bytes the client supplies itself, under an
+              exact-match policy with a next-token check. the test fixture is a real 4,145,300-byte proof for an
+              eight-layer synthetic-weight model: a 64-token request covering positions 61 to 63 plus the next
+              token (199). the proved reply is the token sequence <code>[336, 473, 346, 199]</code>.
+            </p>
+            <p>
+              nothing in it decides which bytes your app hands to the user after the <code>YES</code>. that is the
+              consumer boundary. upstream's own docs say the consumer must get exactly the checked tokens, but no
+              mechanism shipped upstream binds the object the consumer reads to the bytes the checker checked. i
+              wanted to see what happens when an app gets that wrong, and whether the intended pattern holds when
+              the serving side is hostile.
+            </p>
+            <p>so i built a local serving channel and four consumer policies:</p>
+            <ul class="bul">
+              <li><strong>a, the naive app.</strong> verifies a request artifact the server sent over, then renders whatever tokens arrived on the channel. the checkbox integration: a verifier pass decorating an unverified stream.</li>
+              <li><strong>b, the upstream pattern.</strong> the request file is rebuilt from the tokens the client actually observed; the reply is released only if the checker exits 0 with a <code>verified</code> verdict, and the released object is a snapshot taken at check time.</li>
+              <li><strong>b-sb, b minus the copy.</strong> same checks, but the released object is a live view into a buffer the serving side can still write to. the zero-copy version of the same integration.</li>
+              <li><strong>c, the frozen release.</strong> the consumer receives an immutable snapshot derived from the checked bytes themselves, and every terminal state is explicit: released, withheld, inconclusive.</li>
+            </ul>
+            <p>
+              every case ran through the real <code>cp_verify</code> and the real <code>check_proof.py</code>. no
+              mocks, no reimplemented checks, the fixture proof byte-for-byte unchanged. 19 cases, 72 runs. honest
+              traffic (transport rechunking, out-of-order packets the client reassembles, harmless buffering, a
+              retry on a fresh session) ran next to an adversarial twin for each: substitution after a successful
+              verify, a cross-session mixup, a missing first or last covered token, duplicated and reordered
+              tokens, consume-after-timeout, consume-after-failure, stale retry state, a post-check buffer
+              mutation, and a tampered next-token file.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="found" aria-labelledby="h-found">
+        <div class="wrap">
+          <h2 class="lab mono" id="h-found">What i found</h2>
+          <ul class="bul finds">
+            <li><strong>the honest proof verifies end to end.</strong> <code>cp_verify</code>: exit 0, last line <code>YES</code>, <code>covered: r=60 e=64 tokens=61..63</code>. <code>check_proof.py</code>: exit 0, <code>outcome=verified</code>, 3 checked tokens, <code>next_token=199</code>. median check ~1.16 s, peak child memory ~162 mb.</li>
+            <li><strong>the naive app released unproved replies in 11 of 12 adversarial runs.</strong> substituted, truncated, duplicated and reordered streams all reached the consumer while the artifact check still passed. the <code>YES</code> was real. it just was not about the bytes the user read. (the twelfth case tampered with a file the naive path never consults, so it released the correct tokens by accident.)</li>
+            <li><strong>the upstream pattern held completely: 0 false accepts, 0 false rejects across 19 runs.</strong> every mismatch came back <code>NO: proof-refused</code> from the real verifier. the two inconclusive runs, an overlong stream and a killed check, withheld rather than releasing. that is the right answer to "i don't know."</li>
+            <li><strong>the shared-buffer variant fell once.</strong> the check passed, then the serving side mutated the buffer the consumer was still reading. 1 false accept: the token the user got was never the token that was proved.</li>
+            <li><strong>the frozen release closed it.</strong> 0 false accepts, and the post-check mutation was flagged as a tamper instead of being silently served.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="h-why">
+        <div class="wrap">
+          <h2 class="lab mono" id="h-why">The YES is about bytes, not about what you render</h2>
+          <div class="col">
+            <p>
+              the interesting failure is architectural, not cryptographic. <code>cp_verify</code> answers a narrow
+              question: do these request bytes, this proof and this commitment line up? under policy a, the checked
+              bytes and the rendered bytes are different objects, so the proof says nothing about the render. that
+              is how eleven attacks landed without breaking anything upstream. the verifier was never the weak
+              link.
+            </p>
+            <p>
+              b fixes the input side: the client builds the request from what it saw, so a swapped stream fails the
+              exact-match check. that is what upstream intends, and it earned its keep. ten real rejections, zero
+              false alarms, and every benign transport oddity passed.
+            </p>
+            <p>
+              the one thing b does not cover is the output side of the same boundary. if the "verified reply" is a
+              reference into memory the serving side can still write, the check and the consumption race, and the
+              check loses. c's fix is almost insulting in hindsight: copy the checked bytes out and freeze them
+              before anything renders. if the released object cannot change after the check, a post-check mutation
+              has nothing to hit.
+            </p>
+            <p>
+              worth being precise about scope: this is not a FlashProve vulnerability. upstream's own suite already
+              rejects every request, proof and commitment mutation i ran, through the real verifier. the gap lives
+              one layer down, in consumer code upstream does not ship.
+              <a href={`${repo}/blob/main/upstream-coverage.md`}>upstream-coverage.md</a> maps every case to what
+              the pin already covers before claiming anything new.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="try-it" aria-labelledby="h-try">
+        <div class="wrap">
+          <h2 class="lab mono" id="h-try">Try it</h2>
+          <div class="col">
+            <p>docker and one image pull, about five minutes:</p>
+            <pre class="term"><code>git clone {repo}
+cd flashprove-consumer-repro
+bash run_all.sh</code></pre>
+            <p>
+              the script verifies the fixture checksums, builds <code>cp_verify</code> from the pinned upstream
+              source, runs the honest verifier pass, executes the 72-run matrix through the real checker, and
+              regenerates <code>results/summary.json</code>. per-run verifier logs land in
+              <code>results/cases/</code>; <code>python3 tests/test_results.py</code> checks every expectation over
+              the recorded matrix.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec last" id="limits" aria-labelledby="h-limits">
+        <div class="wrap">
+          <h2 class="lab mono" id="h-limits">Limits</h2>
+          <div class="col">
+            <p>
+              the fixture's tokens are arbitrary integers, not natural language, so it cannot prove a complete
+              chat answer. "completion" here means the declared fixture range, not an EOS. everything ran on a
+              laptop against a local harness: no live endpoint, no real provider traffic, no network attacker. the
+              build ran in a <code>gcc:14</code> container because this mac cannot run the pinned toolchain natively
+              (apple clang, no gnu coreutils); a real linux host would be a cleaner record. cases not run: a
+              graceful <code>NOT CHECKED</code> under real memory limits, the <code>e = T</code> edge, the
+              clipped-gap fixture, and the a/b-sb pair on the retry cases. all listed in
+              <a href={`${repo}/blob/main/WRITEUP.md`}>WRITEUP.md</a> section 5. and the obvious boundary: nothing
+              here protects a compromised client machine.
+            </p>
+            <p class="src">
+              code, logs and the full case record: <a href={repo}>github.com/karank2512/flashprove-consumer-repro</a>.
+              upstream: <a href="https://github.com/anthropics/FlashProve">anthropics/FlashProve</a> @ <code>9e2bdd8</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .head {
+    position: relative;
+  }
+  .head .stamp {
+    position: absolute;
+    top: clamp(3rem, 7vw, 6rem);
+    right: var(--gut);
+    border: 2px solid var(--ink);
+    padding: 0.3rem 0.5rem;
+    rotate: 2deg;
+  }
+  .head h1 {
+    font-size: clamp(2.6rem, 6.5vw, 5.4rem);
+    max-width: 16ch;
+    margin-bottom: 1.6rem;
+  }
+  .lede {
+    max-width: 62ch;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .lede2 {
+    max-width: 62ch;
+    margin-top: 0.8rem;
+    font-weight: 700;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2.2rem;
+  }
+  .stats li {
+    border: var(--rule) solid var(--ink);
+    padding: 1.1rem 1.2rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .stats .n {
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    line-height: 0.9;
+  }
+  .stats .c {
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+  .s-red {
+    background: var(--red-fill);
+    color: var(--paper);
+  }
+  .s-blue {
+    background: var(--blue);
+    color: var(--paper);
+  }
+  .s-yellow {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .col {
+    max-width: 62ch;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .finds {
+    max-width: 68ch;
+  }
+  article a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--blue);
+    text-underline-offset: 3px;
+  }
+  article a:hover {
+    text-decoration-color: var(--red);
+  }
+  article code {
+    font-family: var(--mono);
+    font-size: 0.82em;
+  }
+  .term {
+    border: var(--rule) solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+  }
+  .term code {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .src {
+    font-weight: 700;
+  }
+  .last {
+    border-bottom: 0;
+  }
+  @media (max-width: 800px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+    .head .stamp {
+      position: static;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+  }
+</style>
