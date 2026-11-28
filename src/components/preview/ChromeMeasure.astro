@@ -1,0 +1,18 @@
+---
+// The fixed bar's height, so every anchor jump clears it
+// (scroll-margin-top). Root class is read from the page's own root
+// selector passed in `rootSel`.
+interface Props { rootSel: string }
+const { rootSel } = Astro.props;
+---
+
+<script define:vars={{ rootSel }}>
+  (function () {
+    var main = document.querySelector(rootSel), bar = document.querySelector('.chrome');
+    if (!main || !bar) return;
+    function measure() { main.style.setProperty('--chrome-h', bar.offsetHeight + 'px'); }
+    measure();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  })();
+</script>
