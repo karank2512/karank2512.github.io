@@ -99,6 +99,38 @@ test.describe('homepage v5, Front row', () => {
     await expect(x.nth(5)).toContainText('Kappa Eta Kappa');
   });
 
+  // Regression: the width/height attributes on each <img> must not override the CSS aspect-ratio.
+  // Measured on main ebd49ea before the fix at 390 px: photos 170x270/640/640/1081, project images
+  // 351 wide and 450 to 700 tall. With height:auto they render as 3:4 tiles and 16:10 frames.
+  test('photos and project images keep their tile shape at 390 and 1440', async ({ page }, testInfo) => {
+    test.skip(!['mobile-390', 'desktop-1440'].includes(testInfo.project.name), 'checked at 390 and 1440 only');
+    await openHome(page);
+    const m = await page.evaluate(() => {
+      const box = (el: HTMLElement) => [el.offsetWidth, el.offsetHeight];
+      return {
+        vw: window.innerWidth,
+        vh: window.innerHeight,
+        hero: box(document.querySelector('.hero-photo img') as HTMLElement),
+        heroBlock: box(document.querySelector('.hero') as HTMLElement),
+        photos: Array.from(document.querySelectorAll('.photos img')).map((el) => box(el as HTMLElement)),
+        proj: Array.from(document.querySelectorAll('.p-visual img')).map((el) => box(el as HTMLElement)),
+      };
+    });
+    // About: four equal 3:4 tiles
+    expect(m.photos).toHaveLength(4);
+    const hs = m.photos.map((b) => b[1]);
+    expect(Math.max(...hs) - Math.min(...hs)).toBeLessThanOrEqual(2);
+    for (const [w, h] of m.photos) expect(Math.abs(h - (w * 4) / 3)).toBeLessThanOrEqual(2);
+    // Selected work: every image is a 16:10 frame
+    expect(m.proj).toHaveLength(8);
+    for (const [w, h] of m.proj) expect(Math.abs(h - (w * 10) / 16)).toBeLessThanOrEqual(2);
+    // Hero unchanged by the fix: the photo still fills the full-viewport hero
+    // (recorded before and after the fix: 390x844 at 390 px, 1440x900 at 1440 px)
+    expect(m.hero).toEqual(m.heroBlock);
+    expect(Math.abs(m.hero[0] - m.vw)).toBeLessThanOrEqual(2);
+    expect(Math.abs(m.hero[1] - m.vh)).toBeLessThanOrEqual(2);
+  });
+
   test('selected work: eight projects with the right links and facts', async ({ page }) => {
     await openHome(page);
     await expect(page.locator('.proj')).toHaveCount(8);
