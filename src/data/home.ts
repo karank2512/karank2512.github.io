@@ -10,7 +10,7 @@ export type Row = { id: string; name: string; meta: string; line: string; links:
 export type Group = { id: string; title: string; rows: Row[] };
 
 export const name = 'Karan Kapur';
-export const title = 'Karan Kapur. Engineer, co-founder of thaw.';
+export const title = 'Karan Kapur';
 export const description =
   'Karan Kapur builds software with AI agents and the tooling around them. Co-founder of thaw, with projects in agent tooling, data systems and sports analytics.';
 export const contact = {

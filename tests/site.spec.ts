@@ -22,7 +22,7 @@ async function openHome(page: any) {
 test.describe('homepage v5, Front row', () => {
   test('metadata, one h1, and the entrance resolves', async ({ page }) => {
     await openHome(page);
-    await expect(page).toHaveTitle('Karan Kapur. Engineer, co-founder of thaw.');
+    await expect(page).toHaveTitle('Karan Kapur');
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
       'Karan Kapur builds software with AI agents and the tooling around them. Co-founder of thaw, with projects in agent tooling, data systems and sports analytics.',
@@ -90,7 +90,7 @@ test.describe('homepage v5, Front row', () => {
     await expect(page.locator('a[href="https://open.spotify.com/playlist/3RQb1MUtERqcwUlZdncPRN"]')).toHaveCount(1);
     await expect(page.locator('p.big').nth(1)).toContainText('table tennis at the national level in India');
     await expect(page.locator('p.big').nth(1)).toContainText('RedBull in Formula 1');
-    await expect(page.locator('.photos figure')).toHaveCount(4);
+    await expect(page.locator('.photos figure')).toHaveCount(3);
     const x = page.locator('.xlist li');
     await expect(x).toHaveCount(6);
     await expect(x.nth(0)).toContainText('Data Analyst, Wisconsin Union');
@@ -116,8 +116,8 @@ test.describe('homepage v5, Front row', () => {
         proj: Array.from(document.querySelectorAll('.p-visual img')).map((el) => box(el as HTMLElement)),
       };
     });
-    // About: four equal 3:4 tiles
-    expect(m.photos).toHaveLength(4);
+    // About: three equal 3:4 tiles
+    expect(m.photos).toHaveLength(3);
     const hs = m.photos.map((b) => b[1]);
     expect(Math.max(...hs) - Math.min(...hs)).toBeLessThanOrEqual(2);
     for (const [w, h] of m.photos) expect(Math.abs(h - (w * 4) / 3)).toBeLessThanOrEqual(2);
