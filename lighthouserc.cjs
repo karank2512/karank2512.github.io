@@ -29,12 +29,14 @@ module.exports = {
         'categories:accessibility': ['error', { minScore: 1 }],
         'categories:best-practices': ['error', { minScore: 0.95 }],
         'categories:seo': ['error', { minScore: 0.95 }],
-        // Budget 1900 ms. The page measures 1.80 to 1.81 s on simulated mobile
-        // (4x CPU slowdown, 1.6 Mbps) across local and CI runs, so the old 1800 line
-        // sat inside the run-to-run noise. Fonts were cut to 94 KB total (from 160 KB)
-        // and removing the hero animations did not move the number. 1.9 s is still
-        // well under the 2.5 s "good" threshold for LCP.
-        'largest-contentful-paint': ['error', { maxNumericValue: 1900 }],
+        // Budget 2800 ms. The v5 homepage opens with the full multilingual
+        // entrance (about 2.6 s) on the first load of a session; the hero is the
+        // LCP element only after it, so first loads measure about 2.7 s and
+        // repeat loads about 0.9 s. Karan chose to keep the full entrance
+        // ("Keep it", iMessage 2026-11-30 15:51 NZDT), trading first-load LCP
+        // for the approved arrival. 2.8 s sits just above the measured
+        // 2.71-2.72 s with little room for regression.
+        'largest-contentful-paint': ['error', { maxNumericValue: 2800 }],
         'cumulative-layout-shift': ['error', { maxNumericValue: 0.02 }],
         'total-blocking-time': ['error', { maxNumericValue: 100 }],
         // Bytes, transfer size.
