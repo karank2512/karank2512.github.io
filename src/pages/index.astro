@@ -138,11 +138,11 @@ nav a:hover{opacity:1}
 
 .hero{position:relative;height:100svh;overflow:hidden}
 .hero-photo{position:absolute;inset:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:var(--photo-filter);transition:filter .5s;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.6,.2,1) forwards}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:var(--photo-filter);transition:filter .5s;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.6,.2,1) forwards}
 body.arriving .hero-photo img{filter:grayscale(1) brightness(.5)}
 body.bloom .hero-photo img{transition:filter 2s cubic-bezier(.2,.6,.2,1)}
 @keyframes settle{to{transform:scale(1)}}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(to top, color-mix(in srgb, var(--bg) 72%, transparent), transparent 45%)}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 28%, transparent 55%)}
 .hero-shade{position:absolute;inset:0 0 auto 0;height:46vh;z-index:4;background:linear-gradient(to bottom, rgba(7,9,16,.52), transparent);pointer-events:none}
 
 .hero-role{position:absolute;z-index:5;top:16vh;left:4vw;max-width:22em}
@@ -169,7 +169,7 @@ section{padding:16vh 4vw;position:relative}
 /* about: the person in pictures */
 .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10vh}
 .photos figure{position:relative}
-.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:var(--card-filter);transition:filter .5s,transform .6s cubic-bezier(.2,.6,.2,1)}
+.photos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;filter:var(--card-filter);transition:filter .5s,transform .6s cubic-bezier(.2,.6,.2,1)}
 .photos figure:hover img{transform:scale(1.02)}
 .photos figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);margin-top:10px}
 
@@ -178,7 +178,7 @@ section{padding:16vh 4vw;position:relative}
 .proj:first-of-type{border-top:none}
 .proj:nth-child(even) .p-visual{order:2}
 .p-visual{overflow:hidden}
-.p-visual img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:var(--card-filter);transition:filter .5s,transform .7s cubic-bezier(.2,.6,.2,1)}
+.p-visual img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;filter:var(--card-filter);transition:filter .5s,transform .7s cubic-bezier(.2,.6,.2,1)}
 .p-visual:hover img{transform:scale(1.025)}
 .p-name{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.01em;margin-bottom:18px}
 .p-line{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--ink);max-width:30em}
@@ -323,7 +323,7 @@ footer nav a:hover{color:var(--ink)}
     <h2 class="sec-tag rev">02 / Selected work</h2>
 
     <div class="proj rev">
-      <div class="p-visual"><img width="800" height="450" loading="lazy" decoding="async" src="photos/thaw.webp" alt="The thaw.sh homepage"></div>
+      <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/thaw.webp" alt="The thaw.sh homepage"></div>
       <div>
         <h3 class="p-name">thaw</h3>
         <p class="p-line">Snapshot, branch, and diff a running LLM session. Our team's warm pool forks a round of four branches from a running session; I own the storage layer that saves and restores the live state.</p>
@@ -353,7 +353,7 @@ footer nav a:hover{color:var(--ink)}
     </div>
 
     <div class="proj rev">
-      <div class="p-visual"><img width="800" height="450" loading="lazy" decoding="async" src="photos/foreman.webp" alt="Foreman's demo poster"></div>
+      <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/foreman.webp" alt="Foreman's demo poster"></div>
       <div>
         <h3 class="p-name">Foreman</h3>
         <p class="p-line">Describe a job in plain English and Foreman designs an AI worker for it: agent steps and plain-code steps, versioned at first run so two versions can be compared on the same job.</p>
@@ -363,7 +363,7 @@ footer nav a:hover{color:var(--ink)}
     </div>
 
     <div class="proj rev">
-      <div class="p-visual"><img width="800" height="486" loading="lazy" decoding="async" src="photos/tell.webp" alt="Tell's live public data page"></div>
+      <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/tell.webp" alt="Tell's live public data page"></div>
       <div>
         <h3 class="p-name">Tell</h3>
         <p class="p-line">Public job boards, SEC filings and news turned into buying signals where every score is a list of dated events, each linked to the posting or filing behind it.</p>
@@ -373,7 +373,7 @@ footer nav a:hover{color:var(--ink)}
     </div>
 
     <div class="proj rev">
-      <div class="p-visual"><img width="800" height="450" loading="lazy" decoding="async" src="photos/delivery-doctor.webp" alt="Delivery Doctor's own demo"></div>
+      <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/delivery-doctor.webp" alt="Delivery Doctor's own demo"></div>
       <div>
         <h3 class="p-name">Delivery Doctor</h3>
         <p class="p-line">Names the hop where agent telemetry died in transit: nine failure modes reproduced by replaying tagged canary events and reading each one back from intake.</p>
@@ -383,7 +383,7 @@ footer nav a:hover{color:var(--ink)}
     </div>
 
     <div class="proj rev">
-      <div class="p-visual"><img width="800" height="450" loading="lazy" decoding="async" src="photos/evidelle.webp" alt="Evidelle's on-device C2PA evidence check"></div>
+      <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/evidelle.webp" alt="Evidelle's on-device C2PA evidence check"></div>
       <div>
         <h3 class="p-name">Evidelle</h3>
         <p class="p-line">What can provenance, watermarks and metadata actually establish about an image? An offline, synthetic-only experiment, each result labeled with what it can and cannot support.</p>
@@ -393,7 +393,7 @@ footer nav a:hover{color:var(--ink)}
     </div>
 
     <div class="proj rev">
-      <div class="p-visual"><img width="800" height="450" loading="lazy" decoding="async" src="photos/build-mode.webp" alt="Build Mode's pitch"></div>
+      <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/build-mode.webp" alt="Build Mode's pitch"></div>
       <div>
         <h3 class="p-name">Build Mode for Claude</h3>
         <p class="p-line">One click turns a claude.ai chat into a Claude Code session on your machine: the conversation you're already in becomes the build context.</p>
