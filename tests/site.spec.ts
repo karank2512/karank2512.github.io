@@ -31,6 +31,15 @@ test.describe('homepage v5, Front row', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://karankapur.com/');
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://karankapur.com/');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://karankapur.com/og-image.png');
+    // og:video: the iMessage link-card clip (Apple TN3156); the still above stays the fallback
+    await expect(page.locator('meta[property="og:video"]')).toHaveAttribute('content', 'https://karankapur.com/og-video.mp4');
+    await expect(page.locator('meta[property="og:video:secure_url"]')).toHaveAttribute('content', 'https://karankapur.com/og-video.mp4');
+    await expect(page.locator('meta[property="og:video:type"]')).toHaveAttribute('content', 'video/mp4');
+    await expect(page.locator('meta[property="og:video:width"]')).toHaveAttribute('content', '1200');
+    await expect(page.locator('meta[property="og:video:height"]')).toHaveAttribute('content', '630');
+    const vid = await page.request.head('/og-video.mp4');
+    expect(vid.ok()).toBe(true);
+    expect(vid.headers()['content-type']).toContain('video/mp4');
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText('I build software with AI agents and the tooling around them.');
