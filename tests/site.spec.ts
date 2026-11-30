@@ -22,7 +22,7 @@ async function openHome(page: any) {
 test.describe('homepage v5, Front row', () => {
   test('metadata, one h1, and the entrance resolves', async ({ page }) => {
     await openHome(page);
-    await expect(page).toHaveTitle('Karan Kapur. Engineer, co-founder of thaw.');
+    await expect(page).toHaveTitle('Karan Kapur');
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
       'Karan Kapur builds software with AI agents and the tooling around them. Co-founder of thaw, with projects in agent tooling, data systems and sports analytics.',
