@@ -167,7 +167,7 @@ section{padding:16vh 4vw;position:relative}
 .big{font-size:clamp(23px,2.6vw,34px);line-height:1.5;text-align:center;max-width:25em;margin:0 auto}
 
 /* about: the person in pictures */
-.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10vh}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10vh}
 .photos figure{position:relative}
 .photos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;filter:var(--card-filter);transition:filter .5s,transform .6s cubic-bezier(.2,.6,.2,1)}
 .photos figure:hover img{transform:scale(1.02)}
@@ -265,6 +265,7 @@ footer nav a:hover{color:var(--ink)}
   .seework{bottom:calc(26vw + 7vh)}
   section{padding:12vh 5vw}
   .photos{grid-template-columns:1fr 1fr;gap:12px}
+  .photos figure:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 6px)}
   .proj{grid-template-columns:1fr;gap:26px;padding:8vh 0}
   .proj:nth-child(even) .p-visual{order:0}
   .cat li{grid-template-columns:1fr;gap:6px}
@@ -315,7 +316,6 @@ footer nav a:hover{color:var(--ink)}
       <figure class="rev"><img width="480" height="270" loading="lazy" decoding="async" src="photos/atv-trail.webp" alt="Karan riding an ATV down a dusty desert trail"><figcaption>off trail.</figcaption></figure>
       <figure class="rev"><img width="480" height="640" loading="lazy" decoding="async" src="photos/christkindlmarket.webp" alt="Karan smiling in the snow at Christkindlmarket Chicago"><figcaption>christkindlmarket, chicago.</figcaption></figure>
       <figure class="rev"><img width="480" height="640" loading="lazy" decoding="async" src="photos/bar-night.webp" alt="Karan at a neon-lit bar, mid gesture"><figcaption>a good night.</figcaption></figure>
-      <figure class="rev"><img width="720" height="1081" loading="lazy" decoding="async" src="photos/graduation-1p5x.webp" srcset="photos/graduation.webp 480w, photos/graduation-1p5x.webp 720w" sizes="25vw" alt="Karan popping champagne in a graduation gown in front of Bascom Hall"><figcaption>graduation day.</figcaption></figure>
     </div>
   </section>
 
