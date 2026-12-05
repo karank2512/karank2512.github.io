@@ -73,7 +73,7 @@ export const selected: Project[] = [
   {
     id: 'relayiq',
     name: 'RelayIQ',
-    desc: 'RelayIQ decides whether a lead is worth enriching before a credit gets spent: on its own 495-submission benchmark with simulated providers, static field-level routing cut cost per usable lead 3.3x (13.24 to 4.07 credits). Measured against that synthetic truth, its confidence score is overconfident above 0.8 (Brier 0.164, ECE 0.091, 783 fields) while precision runs 0.682 to 0.784 across six strategies - so low-confidence HubSpot writes are gated for human approval, fixture-tested with live sync unverified.',
+    desc: 'RelayIQ decides whether a lead is worth enriching before a credit gets spent: on its own 495-submission benchmark with simulated providers, static field-level routing cut cost per usable lead 3.3x (13.24 to 4.07 credits). Measured against that synthetic truth, its confidence score is overconfident above 0.8 (Brier 0.164, ECE 0.091, 783 fields) while precision runs 0.682 to 0.784 across six strategies - so low-confidence HubSpot writes are gated for human approval, tested with Clay and HubSpot.',
     shot: 'relayiq-entity',
     shotAlt: "RelayIQ's entity detail screen: a contact's canonical fields with confidence scores, staleness chips, and a per-field lineage view.",
     side: 0.008,

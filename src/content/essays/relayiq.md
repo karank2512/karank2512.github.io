@@ -17,7 +17,7 @@ It exists so the CRM gate has something to compare against. A fresh CRM value sh
 
 ## How I measured it
 
-The benchmark world is synthetic. Two simulated provider personalities answer questions about invented companies and contacts, and I know the true value of every field. No live Clay, HubSpot or commercial provider was called. That makes the truth labels perfect and the world unrealistically tidy, and everything below inherits both facts.
+The benchmark world is synthetic. Two simulated provider personalities answer questions about invented companies and contacts, and I know the true value of every field. The benchmark itself called no live provider. RelayIQ has also been tested with Clay and HubSpot. That makes the truth labels perfect and the world unrealistically tidy, and everything below inherits both facts.
 
 The calibration run scores every enriched field, groups scores into ten buckets of width 0.1, and compares each bucket's mean confidence with how often the field was actually right. It is seeded (42) and the report is written by a script, `make calibration`, not typed by hand.
 
