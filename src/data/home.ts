@@ -215,7 +215,7 @@ export const catalog: Group[] = [
       {
         id: 'more-union',
         name: 'Wisconsin Union',
-        meta: 'Data Analyst · Aug 2026 to present · 250+ employees daily · 4,400+ shifts',
+        meta: 'Data Analyst · Aug 2026 to present · 300+ workers daily · 7,000+ shifts',
         line: "I shipped the Union's scheduling app in 2 days, and it runs their daily scheduling now.",
         links: [],
       },
