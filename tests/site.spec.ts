@@ -140,9 +140,17 @@ test.describe('homepage v5, Front row', () => {
       page.locator('a[href="https://github.com/thaw-ai/thaw/blob/main/site/receipts/2026-04-20_h100_fork_pool_rl.json"]'),
     ).toHaveCount(1);
     await expect(page.locator('.proj').nth(0)).toContainText('0.885');
-    await expect(page.locator('.proj').nth(1)).toContainText('Akryth');
+    const akryth = page.locator('.proj').nth(1);
+    await expect(akryth.locator('.p-name')).toHaveText('Akryth');
+    await expect(akryth.locator('.p-line')).toHaveText('How much of a sensitive AI conversation does a human reviewer actually need to see?');
+    await expect(akryth.locator('.p-proof')).toHaveText(
+      'Using 32 fictional chats, I compared five ways to brief a reviewer without sharing unrelated private details. Akryth is still in stealth. The research is public.',
+    );
     await expect(page.locator('a[href="https://akryth.com/"]')).toHaveCount(1);
-    await expect(page.locator('a[href="https://akryth.com/demo/"]')).toHaveCount(1);
+    const study = 'https://www.akryth.com/research/controlled-minimization/';
+    await expect(page.locator(`a[href="${study}"]`)).toHaveCount(1);
+    await expect(akryth.getByRole('link', { name: 'Research', exact: true })).toHaveAttribute('href', study);
+    await expect(page.locator('a[href="https://akryth.com/demo/"]')).toHaveCount(0);
     await expect(page.locator('.proj').nth(2)).toContainText('3.3x (13.24 → 4.07 credits)');
     await expect(page.locator('a[href="https://karankapur.com/essays/relayiq/"]')).toHaveCount(1);
     await expect(page.locator('a[href="https://github.com/karank2512/RelayIQ/blob/main/docs/benchmarks/results.md"]')).toHaveCount(1);
@@ -163,6 +171,9 @@ test.describe('homepage v5, Front row', () => {
       'Akryth', 'Ledgewood', 'pitchsmith', 'Ref Ball', 'Illini ScoutBoard', 'TorqueSeal', 'Reconciliation workbench',
       'Mortgage prospect workbench', 'Nitor',
     ]);
+    await expect(page.locator('.allwork li').filter({ hasText: 'Akryth' }).locator('.d')).toHaveText(
+      'which parts of a chat to share when someone asks for a callback',
+    );
     expect(new Set(names).size).toBe(names.length);
     const led = page.locator('.allwork li', { hasText: 'Ledgewood' });
     await expect(led).toHaveCount(1);
