@@ -60,13 +60,13 @@ export const selected: Project[] = [
   {
     id: 'akryth',
     name: 'Akryth',
-    desc: "The disclosure-handling layer between a product and the people it cannot afford to miss: it reads the whole conversation, checks the assistant's draft before it is shown, and prepares a brief for a human to act on - a brief that can never leave, because the code that would send it does not exist. Live demo on the site; the contract is open.",
+    desc: "How much of a sensitive AI conversation does a human reviewer actually need to see? Using 32 fictional chats, I compared five ways to brief a reviewer without sharing unrelated private details. Akryth is still in stealth. The research is public.",
     shot: 'akryth',
-    shotAlt: "The akryth.com hero: 'understanding, before action' - the disclosure layer between a product and the people it cannot afford to miss.",
+    shotAlt: "The akryth.com hero: 'understanding, before action'",
     side: 0.04,
     links: [
       { text: 'Site', href: 'https://akryth.com/' },
-      { text: 'Demo', href: 'https://akryth.com/demo/' },
+      { text: 'Research', href: 'https://www.akryth.com/research/controlled-minimization/' },
       { text: 'Code', href: gh('akryth.com') },
     ],
   },
@@ -193,11 +193,11 @@ export const catalog: Group[] = [
       {
         id: 'more-akryth',
         name: 'Akryth',
-        meta: 'live at akryth.com · Nov 2026',
-        line: "The disclosure-handling layer between a product and the people it cannot afford to miss: reads the conversation, checks the assistant's draft, prepares a brief a human acts on - a brief that can never leave.",
+        meta: 'in stealth · public research',
+        line: "Which parts of a chat to share when someone asks for a callback.",
         links: [
           { text: 'Site', href: 'https://akryth.com/' },
-          { text: 'Demo', href: 'https://akryth.com/demo/' },
+          { text: 'Research', href: 'https://www.akryth.com/research/controlled-minimization/' },
           { text: 'Code', href: gh('akryth.com') },
         ],
       },
