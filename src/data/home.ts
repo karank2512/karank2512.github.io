@@ -62,7 +62,7 @@ export const selected: Project[] = [
     name: 'Akryth',
     desc: "How much of a sensitive AI conversation does a human reviewer actually need to see? Using 32 fictional chats, I compared five ways to brief a reviewer without sharing unrelated private details. Akryth is still in stealth. The research is public.",
     shot: 'akryth',
-    shotAlt: "The akryth.com hero: 'understanding, before action'",
+    shotAlt: "Akryth homepage with the headline “when people confide in AI.” and two facing profiles",
     side: 0.04,
     links: [
       { text: 'Site', href: 'https://akryth.com/' },
