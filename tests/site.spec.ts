@@ -25,7 +25,7 @@ test.describe('homepage v5, Front row', () => {
     await expect(page).toHaveTitle('Karan Kapur');
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
-      'Karan Kapur builds software with AI agents and the tooling around them. Co-founder of thaw, with projects in agent tooling, data systems and sports analytics.',
+      'Karan Kapur takes AI products from 0 to 1 and ships them fast. Founder of Akryth, co-founder of thaw, 3x solo founder.',
     );
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://karankapur.com/');
@@ -42,7 +42,7 @@ test.describe('homepage v5, Front row', () => {
     expect(vid.headers()['content-type']).toContain('video/mp4');
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toContainText('I build software with AI agents and the tooling around them.');
+    await expect(page.locator('h1')).toContainText('I take AI agents from zero to one and ship them fast.');
     await expect(page.locator('.loader')).toBeHidden();
     // the billboard name drifts twice for the seamless loop
     await expect(page.locator('.marquee .track span')).toHaveCount(6);
@@ -81,7 +81,7 @@ test.describe('homepage v5, Front row', () => {
 
   test('about, photos, experience', async ({ page }) => {
     await openHome(page);
-    await expect(page.locator('p.big').first()).toContainText('Data Analyst at the Wisconsin Union');
+    await expect(page.locator('p.big').first()).toContainText('replaced the Wisconsin Union');
     await expect(page.locator('p.big').first()).toContainText('UW–Madison');
     await expect(page.locator('p.big').first()).toContainText('my dad used to bet against his friends');
     await expect(page.locator('p.big').first()).toContainText('founding engineer, forward deployed or GTM engineering role');
@@ -92,11 +92,11 @@ test.describe('homepage v5, Front row', () => {
     await expect(page.locator('p.big').nth(1)).toContainText('RedBull in Formula 1');
     await expect(page.locator('.photos figure')).toHaveCount(3);
     const x = page.locator('.xlist li');
-    await expect(x).toHaveCount(6);
-    await expect(x.nth(0)).toContainText('Data Analyst, Wisconsin Union');
-    await expect(x.nth(1)).toContainText('Senior capstone, Eurofins Scientific');
-    await expect(x.nth(2)).toContainText('OpenAI x UW–Madison SAIL');
-    await expect(x.nth(5)).toContainText('Kappa Eta Kappa');
+    await expect(x).toHaveCount(7);
+    await expect(x.nth(0)).toContainText('Software Engineer, Wisconsin Union');
+    await expect(x.nth(1)).toContainText('Founder, Akryth');
+    await expect(x.nth(2)).toContainText('Eurofins Scientific');
+    await expect(x.nth(6)).toContainText('Kappa Eta Kappa');
   });
 
   // Regression: the width/height attributes on each <img> must not override the CSS aspect-ratio.
@@ -139,12 +139,12 @@ test.describe('homepage v5, Front row', () => {
     await expect(
       page.locator('a[href="https://github.com/thaw-ai/thaw/blob/main/site/receipts/2026-04-20_h100_fork_pool_rl.json"]'),
     ).toHaveCount(1);
-    await expect(page.locator('.proj').nth(0)).toContainText('0.885');
+    await expect(page.locator('.proj').nth(0)).toContainText('0.88');
     const akryth = page.locator('.proj').nth(1);
     await expect(akryth.locator('.p-name')).toHaveText('Akryth');
-    await expect(akryth.locator('.p-line')).toHaveText('How much of a sensitive AI conversation does a human reviewer actually need to see?');
+    await expect(akryth.locator('.p-line')).toHaveText('A safety layer for AI agents that I founded and took from zero to one. It controls what a human reviewer sees when someone tells an agent something serious.');
     await expect(akryth.locator('.p-proof')).toHaveText(
-      'Using 32 fictional chats, I compared five ways to brief a reviewer without sharing unrelated private details. Akryth is still in stealth. The research is public.',
+      "Beat Meta's Llama Guard 3 1B on safety recall, flagging 39 additional unsafe prompts across 27,458. The SDK does in 53 lines of app code what took 367 in-house.",
     );
     await expect(page.locator('a[href="https://akryth.com/"]')).toHaveCount(1);
     const study = 'https://www.akryth.com/research/controlled-minimization/';
@@ -155,7 +155,7 @@ test.describe('homepage v5, Front row', () => {
     await expect(page.locator('a[href="https://karankapur.com/essays/relayiq/"]')).toHaveCount(1);
     await expect(page.locator('a[href="https://github.com/karank2512/RelayIQ/blob/main/docs/benchmarks/results.md"]')).toHaveCount(1);
     await expect(page.locator('.proj').nth(4)).toContainText('Tell');
-    await expect(page.locator('.proj').nth(4)).toContainText('40+ clients');
+    await expect(page.locator('.proj').nth(4)).toContainText('40+ users');
     await expect(page.locator('a[href="https://karankapur.com/tell-data/"]')).toHaveCount(1);
     await expect(page.locator('a[href="https://github.com/karank2512/tell-ai"]')).toHaveCount(1);
     await expect(page.locator('a[href="https://karankapur.com/Evidelle/"]')).toHaveCount(1);
@@ -166,13 +166,13 @@ test.describe('homepage v5, Front row', () => {
     await openHome(page);
     const names = await page.locator('.allwork li .n').allTextContents();
     expect(names).toEqual([
-      'thaw', 'RelayIQ', 'Foreman', 'Tell', 'Delivery Doctor', 'Refund fault injection', 'GTM eval harness',
+      'thaw', 'RelayIQ', 'Foreman', 'Tell', 'Delivery Doctor', 'Refund fault injection', 'TaintLock', 'Halo', 'GTM eval harness',
       'Postmaster', 'sports-data-mcp', 'imessage-mcp', 'Evidelle', 'AgentWeb search_posts', 'Build Mode for Claude',
       'Akryth', 'Ledgewood', 'pitchsmith', 'Ref Ball', 'Illini ScoutBoard', 'TorqueSeal', 'Reconciliation workbench',
       'Mortgage prospect workbench', 'Nitor',
     ]);
     await expect(page.locator('.allwork li').filter({ hasText: 'Akryth' }).locator('.d')).toHaveText(
-      'which parts of a chat to share when someone asks for a callback',
+      'the safety layer that controls what a human reviewer sees',
     );
     expect(new Set(names).size).toBe(names.length);
     const led = page.locator('.allwork li', { hasText: 'Ledgewood' });
