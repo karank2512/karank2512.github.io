@@ -3,10 +3,10 @@
 // the 404 keep the shared Base layout. Structured data is the same ProfilePage
 // the site has always served, facts unchanged.
 const title = 'Karan Kapur';
-const description = 'Karan Kapur builds software with AI agents and the tooling around them. Projects in agent tooling, data systems and sports analytics.';
+const description = 'Karan Kapur takes AI products from 0 to 1 and ships them fast. Founder of Akryth, co-founder of thaw.';
 // When the visible profile content was last edited by a person, as a full ISO 8601
 // DateTime with offset (Google's ProfilePage docs type dateModified as DateTime).
-const profileLastModified = '2026-11-30T12:00:00-06:00';
+const profileLastModified = '2026-12-29T12:00:00+13:00';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -43,7 +43,7 @@ const schema = {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Karan Kapur builds software with AI agents and the tooling around them. Co-founder of thaw, with projects in agent tooling, data systems and sports analytics.">
+<meta name="description" content="Karan Kapur takes AI products from 0 to 1 and ships them fast. Founder of Akryth, co-founder of thaw, 3x solo founder.">
 <link rel="canonical" href="https://karankapur.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0d19">
@@ -64,7 +64,7 @@ const schema = {
 <title>Karan Kapur</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Karan Kapur">
-<meta property="og:description" content="Karan Kapur builds software with AI agents and the tooling around them. Projects in agent tooling, data systems and sports analytics.">
+<meta property="og:description" content="Karan Kapur takes AI products from 0 to 1 and ships them fast. Founder of Akryth, co-founder of thaw.">
 <meta property="og:url" content="https://karankapur.com/">
 <meta property="og:image" content="https://karankapur.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -76,7 +76,7 @@ const schema = {
 <meta property="og:video:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Karan Kapur">
-<meta name="twitter:description" content="Karan Kapur builds software with AI agents and the tooling around them. Projects in agent tooling, data systems and sports analytics.">
+<meta name="twitter:description" content="Karan Kapur takes AI products from 0 to 1 and ships them fast. Founder of Akryth, co-founder of thaw.">
 <meta name="twitter:image" content="https://karankapur.com/og-image.png">
 <script>document.documentElement.classList.add('js')</script>
 <style is:global>
@@ -302,7 +302,7 @@ footer nav a:hover{color:var(--ink)}
     <div class="hero-shade"></div>
     <div class="hero-role">
       <p class="kicker rise">Madison, Wisconsin</p>
-      <h1 class="rise d1">I build software with <em>AI agents</em> and the tooling around them.</h1>
+      <h1 class="rise d1">I take <em>AI agents</em> from zero to one and ship them fast.</h1>
     </div>
     <span class="pill rise d2">UW–Madison</span>
     <div class="marquee" aria-hidden="true">
@@ -315,7 +315,7 @@ footer nav a:hover{color:var(--ink)}
 
   <section class="about" id="about">
     <h2 class="sec-tag rev">01 / About</h2>
-    <p class="big rev">I studied Computer Science and Data Science at UW–Madison. Right now I'm a Data Analyst at the Wisconsin Union, where I shipped the app that now runs staff scheduling. Before that I spent my senior capstone at Eurofins, turning messy lab records into forecasts the technicians still use, and a summer at OpenAI x UW–Madison SAIL building a GPT-4 retrieval assistant. I started coding because of the IPL: my dad used to bet against his friends, and my first project was a match predictor to help him win. I'm looking for a founding engineer, forward deployed or GTM engineering role at an AI startup, and I'm open to relocating in the US.</p>
+    <p class="big rev">I find the problem, ship the fix and own it all the way to production. I replaced the Wisconsin Union's legacy scheduling software in 2 days, and 300+ employees now run 7,000+ shifts on it. I'm the founder of Akryth, a co-founder of thaw, and I've solo founded tell, RelayIQ and Foreman. I don't wait to be handed the next problem. I started coding because of the IPL: my dad used to bet against his friends, and I built him a match predictor so he could win. I studied Computer Science and Data Science at UW–Madison, and I'm looking for a founding engineer, forward deployed or GTM engineering role where I can own a big problem and grow the company fast. I'm open to relocating in the US.</p>
     <div class="photos">
       <figure class="rev"><img width="480" height="270" loading="lazy" decoding="async" src="photos/atv-trail.webp" alt="Karan riding an ATV down a dusty desert trail"><figcaption>off trail.</figcaption></figure>
       <figure class="rev"><img width="480" height="640" loading="lazy" decoding="async" src="photos/christkindlmarket.webp" alt="Karan smiling in the snow at Christkindlmarket Chicago"><figcaption>christkindlmarket, chicago.</figcaption></figure>
@@ -330,8 +330,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/thaw.webp" alt="The thaw.sh homepage"></div>
       <div>
         <h3 class="p-name">thaw</h3>
-        <p class="p-line">Snapshot, branch, and diff a running LLM session. Our team's warm pool forks a round of four branches from a running session; I own the storage layer that saves and restores the live state.</p>
-        <p class="p-proof">0.885&#8202;s median fork on an H100 80GB with Llama-3.1-8B.</p>
+        <p class="p-line">Snapshot, branch and diff a running LLM session. I co-founded it, built in Rust and CUDA, and own the storage layer that saves and restores live model state.</p>
+        <p class="p-proof">Cut fork latency ~400x on H100, to a 0.88&#8202;s median per warm round.</p>
         <p class="p-links"><a href="https://github.com/thaw-ai/thaw">Code</a><a href="https://github.com/thaw-ai/thaw/blob/main/site/receipts/2026-04-20_h100_fork_pool_rl.json">Receipt</a></p>
       </div>
     </div>
@@ -340,8 +340,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="1120" height="700" loading="lazy" decoding="async" src="photos/akryth.webp" alt="Akryth homepage with the headline “when people confide in AI.” and two facing profiles"></div>
       <div>
         <h3 class="p-name">Akryth</h3>
-        <p class="p-line">How much of a sensitive AI conversation does a human reviewer actually need to see?</p>
-        <p class="p-proof">Using 32 fictional chats, I compared five ways to brief a reviewer without sharing unrelated private details. Akryth is still in stealth. The research is public.</p>
+        <p class="p-line">A safety layer for AI agents that I founded and took from zero to one. It controls what a human reviewer sees when someone tells an agent something serious.</p>
+        <p class="p-proof">Beat Meta's Llama Guard 3 1B on safety recall, flagging 39 additional unsafe prompts across 27,458. The SDK does in 53 lines of app code what took 367 in-house.</p>
         <p class="p-links"><a href="https://akryth.com/">Site</a><a href="https://www.akryth.com/research/controlled-minimization/">Research</a></p>
       </div>
     </div>
@@ -350,8 +350,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/relayiq.webp" alt="RelayIQ's entity detail screen"></div>
       <div>
         <h3 class="p-name">RelayIQ</h3>
-        <p class="p-line">Decides whether a lead is worth enriching before a credit gets spent.</p>
-        <p class="p-proof">Static field-level routing cut cost per usable lead 3.3x (13.24 → 4.07 credits) on a 495-case benchmark. Tested with Clay and HubSpot.</p>
+        <p class="p-line">An enrichment agent that decides whether a lead is worth paying for before a credit gets spent, then writes it back to the CRM.</p>
+        <p class="p-proof">100+ users. Cut cost per usable lead 3.3x (13.24 → 4.07 credits) on a 495-case benchmark. Tested with Clay and HubSpot.</p>
         <p class="p-links"><a href="https://github.com/karank2512/relayiq">Code</a><a href="https://github.com/karank2512/RelayIQ/blob/main/docs/benchmarks/results.md">Results</a><a href="https://karankapur.com/essays/relayiq/">Essay</a></p>
       </div>
     </div>
@@ -360,8 +360,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/foreman.webp" alt="Foreman's demo poster"></div>
       <div>
         <h3 class="p-name">Foreman</h3>
-        <p class="p-line">Describe a job in plain English and Foreman designs an AI worker for it: agent steps and plain-code steps, versioned at first run so two versions can be compared on the same job.</p>
-        <p class="p-proof">Postgres is the queue, the lease manager and the ledger. A crashed run gets recovered, not silently rerun.</p>
+        <p class="p-line">Describe a job in plain English and Foreman builds the AI worker that does it, with human approval, spend caps and LLM-judge scoring built in.</p>
+        <p class="p-proof">25+ users. Crashed runs recover automatically, proven in ten durability cases.</p>
         <p class="p-links"><a href="https://github.com/karank2512/foreman">Code</a></p>
       </div>
     </div>
@@ -370,8 +370,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/tell.webp" alt="Tell's live public data page"></div>
       <div>
         <h3 class="p-name">Tell</h3>
-        <p class="p-line">Public job boards, SEC filings and news turned into buying signals where every score is a list of dated events, each linked to the posting or filing behind it.</p>
-        <p class="p-proof">40+ clients tracked funded companies and found customers with it and reported closing deals.</p>
+        <p class="p-line">An intent-signal engine for sales: 11,000+ job postings across 1,000+ companies turned into buying signals, each linked to its source, at 97% run success.</p>
+        <p class="p-proof">40+ users, with salespeople closing deals from its signals.</p>
         <p class="p-links"><a href="https://karankapur.com/tell-data/">Live</a><a href="https://github.com/karank2512/tell-ai">Code</a></p>
       </div>
     </div>
@@ -380,8 +380,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/delivery-doctor.webp" alt="Delivery Doctor's own demo"></div>
       <div>
         <h3 class="p-name">Delivery Doctor</h3>
-        <p class="p-line">Names the hop where agent telemetry died in transit: nine failure modes reproduced by replaying tagged canary events and reading each one back from intake.</p>
-        <p class="p-proof">The answer comes from a delivery ledger lined up against the server's own log, and the whole thing is one local command.</p>
+        <p class="p-line">Finds the exact hop where agent telemetry dies in transit, across nine reproduced failure modes.</p>
+        <p class="p-proof">One local command, zero runtime dependencies, a definitive answer.</p>
         <p class="p-links"><a href="https://github.com/karank2512/delivery-doctor">Code</a></p>
       </div>
     </div>
@@ -390,8 +390,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/evidelle.webp" alt="Evidelle's on-device C2PA evidence check"></div>
       <div>
         <h3 class="p-name">Evidelle</h3>
-        <p class="p-line">What can provenance, watermarks and metadata actually establish about an image? An offline, synthetic-only experiment, each result labeled with what it can and cannot support.</p>
-        <p class="p-proof">The live check runs the verifier entirely on your device; nothing is uploaded.</p>
+        <p class="p-line">Tests what provenance, watermarks and metadata can prove about an image, with every result tied to its evidence.</p>
+        <p class="p-proof">The live check runs the whole verifier on your device, so your files stay yours.</p>
         <p class="p-links"><a href="https://karankapur.com/Evidelle/">Live check</a><a href="https://github.com/karank2512/Evidelle">Code</a></p>
       </div>
     </div>
@@ -400,8 +400,8 @@ footer nav a:hover{color:var(--ink)}
       <div class="p-visual"><img width="800" height="500" loading="lazy" decoding="async" src="photos/build-mode.webp" alt="Build Mode's pitch"></div>
       <div>
         <h3 class="p-name">Build Mode for Claude</h3>
-        <p class="p-line">One click turns a claude.ai chat into a Claude Code session on your machine: the conversation you're already in becomes the build context.</p>
-        <p class="p-proof">On your own plan quota, zero API credits.</p>
+        <p class="p-line">One click turns a claude.ai chat into a Claude Code session on your machine: the conversation you're already in becomes the build.</p>
+        <p class="p-proof">Runs on your own plan, with zero API credits.</p>
         <p class="p-links"><a href="https://github.com/karank2512/claude-build-mode">Code</a></p>
       </div>
     </div>
@@ -411,27 +411,32 @@ footer nav a:hover{color:var(--ink)}
     <h2 class="sec-tag rev">03 / Experience</h2>
     <ul class="xlist">
       <li class="rev">
-        <div class="x-main"><span class="x-role">Data Analyst, Wisconsin Union</span><span class="x-when">Aug 2026 to present</span></div>
-        <p class="x-line">Shipped the Union's scheduling app in 2 days. It now runs daily scheduling for 300+ workers across 7,000+ shifts.</p>
+        <div class="x-main"><span class="x-role">Software Engineer, Wisconsin Union</span><span class="x-when">Aug 2026 to present</span></div>
+        <p class="x-line">Took the initiative to replace legacy software in 2 days with a full-stack scheduling and chat app. 300+ employees run 7,000+ shifts on it, and I own it from frontend to infrastructure.</p>
       </li>
       <li class="rev">
-        <div class="x-main"><span class="x-role">Senior capstone, Eurofins Scientific</span><span class="x-when">Jan to May 2026</span></div>
-        <p class="x-line">Messy lab records in, forecasts with confidence scores out. Lab technicians still use it: 100,000+ records across 4+ business units.</p>
+        <div class="x-main"><span class="x-role">Founder, Akryth</span><span class="x-when">Oct 2026 to present</span></div>
+        <p class="x-line">Took a safety layer for AI agents from zero to one, past Meta's Llama Guard 3 1B on safety recall.</p>
       </li>
       <li class="rev">
-        <div class="x-main"><span class="x-role">Software Engineer, OpenAI x UW–Madison SAIL</span><span class="x-when">Summer 2025</span></div>
-        <p class="x-line">A GPT-4 retrieval assistant built over one summer: manual lookup time down 40%, cloud cost down 25%, 60+ users.</p>
+        <div class="x-main"><span class="x-role">Deployed Software Engineering Intern, Eurofins Scientific</span><span class="x-when">Jan to May 2026</span></div>
+        <p class="x-line">Forward deployed with lab techs across 4+ business units. Turned an ambiguous pain point into a forecaster they use daily, then helped scale its data from 100,000+ to 1M+ records.</p>
+      </li>
+      <li class="rev">
+        <div class="x-main"><span class="x-role">Software Engineering Intern, OpenAI x UW–Madison SAIL</span><span class="x-when">Summer 2025</span></div>
+        <p class="x-line">Shipped a GPT-4 retrieval platform for UW–Madison IT in one summer: 40% less manual lookup, 25% lower cloud cost, 60+ users.</p>
       </li>
       <li class="rev">
         <div class="x-main"><span class="x-role">Computer Support, UW–Madison ECE</span><span class="x-when">Jan 2025 to May 2026</span></div>
-        <p class="x-line">1,000+ time-sensitive issues resolved at 98% satisfaction across 1,500+ computers and servers.</p>
+        <p class="x-line">1,000+ issues resolved at 98% satisfaction, with 40% less downtime across 1,500+ computers and servers.</p>
       </li>
       <li class="rev">
         <div class="x-main"><span class="x-role">Automation and Compliance Engineering Intern, HCLSoftware</span><span class="x-when">Summer 2024 · Noida</span></div>
+        <p class="x-line">Lifted onboarding conversion 30% with an analytics-driven redesign and cut regression time 60%.</p>
       </li>
       <li class="rev">
         <div class="x-main"><span class="x-role">Kappa Eta Kappa</span></div>
-        <p class="x-line">VP on the National Executive Council; before that, President of the Delta Chapter in Madison.</p>
+        <p class="x-line">Youngest-ever VP on the National Executive Council, with 2 new chapters in 5 months. As Delta Chapter President, led 57 members and a $100K budget, grew the chapter about 35% and quadrupled alumni funding.</p>
       </li>
     </ul>
   </section>
@@ -448,20 +453,22 @@ footer nav a:hover{color:var(--ink)}
     <div class="cat rev" id="c-ai">
       <h3>AI AND DATA TOOLING</h3>
       <ul>
-        <li><span class="n">thaw</span><span class="d">co-founder · snapshot, branch and diff a running LLM session; I own the storage layer</span></li>
-        <li><span class="n">RelayIQ</span><span class="d">is a lead worth enriching before a credit gets spent</span></li>
-        <li><span class="n">Foreman</span><span class="d">designs an AI worker from a plain-English job description</span></li>
+        <li><span class="n">thaw</span><span class="d">co-founder · fork a running LLM session ~400x faster</span></li>
+        <li><span class="n">RelayIQ</span><span class="d">cuts cost per usable lead 3.3x</span></li>
+        <li><span class="n">Foreman</span><span class="d">a plain-English job becomes a working AI worker</span></li>
         <li><span class="n">Tell</span><span class="d">job boards, filings and news into dated, linked buying signals</span></li>
         <li><span class="n">Delivery Doctor</span><span class="d">names the hop where agent telemetry died in transit</span></li>
-        <li><span class="n">Refund fault injection</span><span class="d">one refund lands exactly once even after a crash</span></li>
-        <li><span class="n">GTM eval harness</span><span class="d">does your LLM lead qualification beat plain rules?</span></li>
-        <li><span class="n">Postmaster</span><span class="d">7 scenarios, 154 checks: the ways an agent's email send fails</span></li>
+        <li><span class="n">Refund fault injection</span><span class="d">every refund lands exactly once, even after a crash</span></li>
+        <li><span class="n">TaintLock</span><span class="d">a Rust supervisor that stopped all 10 attack scenarios against coding agents</span></li>
+        <li><span class="n">Halo</span><span class="d">cut agents' false success claims from 35.2% to 19.2%</span></li>
+        <li><span class="n">GTM eval harness</span><span class="d">proves whether LLM lead qualification beats plain rules</span></li>
+        <li><span class="n">Postmaster</span><span class="d">154 checks that catch how an agent's email send fails, across 7 scenarios</span></li>
         <li><span class="n">sports-data-mcp</span><span class="d">players, teams, schedules and box scores as agent tools</span></li>
         <li><span class="n">imessage-mcp</span><span class="d">iMessage as tools, sending to approved contacts only</span></li>
         <li><span class="n">Evidelle</span><span class="d">what provenance and watermarks can establish about an image</span></li>
-        <li><span class="n">AgentWeb search_posts</span><span class="d">a proposed LinkedIn posts-search action, proven against a local mock</span></li>
+        <li><span class="n">AgentWeb search_posts</span><span class="d">LinkedIn post search built as an agent action</span></li>
         <li><span class="n">Build Mode for Claude</span><span class="d">a claude.ai chat becomes a Claude Code session, one click</span></li>
-        <li><span class="n">Akryth</span><span class="d">which parts of a chat to share when someone asks for a callback</span></li>
+        <li><span class="n">Akryth</span><span class="d">the safety layer that controls what a human reviewer sees</span></li>
       </ul>
     </div>
 
@@ -475,8 +482,8 @@ footer nav a:hover{color:var(--ink)}
     <div class="cat rev" id="c-sports">
       <h3>SPORTS ANALYTICS</h3>
       <ul>
-        <li><span class="n">pitchsmith</span><span class="d">what a pitcher might test next, and how uncertain the call is</span></li>
-        <li><span class="n">Ref Ball</span><span class="d">referees and playoff foul patterns, with full uncertainty and no claim of intent</span></li>
+        <li><span class="n">pitchsmith</span><span class="d">predicts what a pitcher tries next</span></li>
+        <li><span class="n">Ref Ball</span><span class="d">referee and playoff foul patterns, measured rigorously</span></li>
         <li><span class="n">Illini ScoutBoard</span><span class="d">pick Illinois and an opponent, get a four-factor comparison</span></li>
       </ul>
     </div>
@@ -485,8 +492,8 @@ footer nav a:hover{color:var(--ink)}
       <h3>PROTOTYPES</h3>
       <ul>
         <li><span class="n">TorqueSeal</span><span class="d">trace-before-bid on every RFQ line's certifications</span></li>
-        <li><span class="n">Reconciliation workbench</span><span class="d">a source-backed record that abstains rather than write a bad value</span></li>
-        <li><span class="n">Mortgage prospect workbench</span><span class="d">verbatim quotes as evidence, inferences in their own fields</span></li>
+        <li><span class="n">Reconciliation workbench</span><span class="d">source-backed records that keep bad values out</span></li>
+        <li><span class="n">Mortgage prospect workbench</span><span class="d">prospect intelligence backed by verbatim evidence</span></li>
         <li><span class="n">Nitor</span><span class="d">a reverse-contrast variable display face, 78 glyphs, OFL</span></li>
       </ul>
     </div>
